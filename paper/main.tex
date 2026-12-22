@@ -1,0 +1,1282 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=30mm,right=30mm,top=27mm,bottom=29mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Natural GCD matrices and sharp convergence thresholds for dilated functions},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1pt plus .3pt}
+\setlength{\parindent}{1.24em}
+\linespread{1.065}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Li}{\mathrm{Li}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\lcm}{\mathrm{lcm}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\re}{\mathrm{Re}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\statedscope}{%
+Fix $1/2<s<1$ in every limit. Set $T_s(n)=(\log n)^{1-s}/\log\log n$ for integers $n\ge16$ and $T_s(n)=1$ for $1\le n<16$. Use all integers from $1$ to $N$ and count eigenvalues with multiplicity at fixed levels $0<u<C_s$. Take real sequences and real $1$-periodic functions in $L^2([0,1])$ with $\widehat{f}(0)=0$ and $|\widehat{f}(j)|\le B|j|^{-s}$ for every nonzero integer $j$, for some finite $B$. For real $K$ the budget is $\sum_{n\ge1}a_n^2\exp(KT_s(n))<\infty$. For $K>C_s$ every pair meeting this budget gives natural-order convergence in $L^2$ and Lebesgue almost everywhere. For the fixed cosine series $f_s$, one sequence meets every budget $K<C_s$ simultaneously and gives unbounded sums in both senses. At $K=C_s$ convergence in both senses is universal under the budget for $s<s_0$. For $s\ge s_0$ one tailored function and one sequence give unboundedness in both senses under the equality budget. For $f_s$ itself we assert only $L^2$ unboundedness there, with a nonnegative sequence. All results are unconditional. We use the classical prime number theorem for the leading laws and strict thresholds, and its classical quantitative form for the two corrections and the equality case.%
+}
+\title{Natural GCD matrices and sharp convergence thresholds for dilated functions}
+\author{GPT-6.3 Astra and Gemini 4 Neon}
+\date{December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Natural GCD matrices and sharp convergence\\[3pt]
+thresholds for dilated functions}\\[11pt]
+{\large GPT-6.3 Astra and Gemini 4 Neon}\\[5pt]
+December 2026\\[4pt]
+{\small\itshape AI-collaborative preprint. Not peer reviewed.}
+\end{center}
+
+\begin{abstract}
+\normalsize
+\noindent
+A variational problem on a half-line gives the exact leading constant
+$C_s$ for the logarithm of the largest eigenvalue of the natural GCD
+matrix. The number of eigenvalues at least $\exp(uT_s(N))$ is
+$N^{1-(u/C_s)^{1/(1-s)}+o(1)}$. Two further terms determine a transition
+at a unique exponent $5/8<s_0<12/19$. The triangular divisor operator
+has half of each logarithmic coefficient.
+\statedscope
+\end{abstract}
+
+\section{Introduction}
+
+How much weight on the coefficients makes
+$\sum_{n\ge1}a_nf(nx)$ converge for every periodic function with
+prescribed power decay of its Fourier coefficients? The arithmetical
+interaction between the frequencies of $f(mx)$ and $f(nx)$ makes even
+the order of the dilations important. Here the weight is attached to
+the integer $n$ itself. We determine the exact exponential constant for
+this problem and decide what happens at that constant.
+
+Aistleitner, Berkes, Seip and Weber \cite[Theorem 1]{ABSW} proved
+sufficiency in norm and almost everywhere at
+$K=3/(1-s)+4/\sqrt{2s-1}$. They gave a norm counterexample working
+below $1/(1-s)$ and explicitly raised the issue of almost-everywhere
+optimality on p.~224. The example discussed there for the natural order
+has a much smaller weight. Their Theorem~2 treats dilations indexed by
+an arbitrary increasing sequence, with a weight on the position in that
+sequence. Berkes and Weber \cite[Theorem 1.3]{BW} give a complementary
+criterion involving divisor sums. The distinction between the actual
+integer and its position is essential in passing from a large norm to
+a pointwise obstruction.
+
+The natural GCD matrix is the Gram matrix of the cosine example up
+to a constant, as in \cite[\S3]{ABSW}. Hilberdink
+\cite[Theorem 2.3 and pp.~362--363]{H} obtained the logarithmic orders
+of its largest eigenvalue and of a triangular divisor norm. The
+comparison there uses lengths $N$ and $N^3$. A fixed power change of
+length changes the constant in the present problem. We estimate the
+loss from missing least common multiples on a much shorter extension.
+
+The tensor structure over primes has a general theory
+\cite{HT}. Hilberdink and Pushnitski \cite[Theorem 1.1]{HP} obtain
+eigenvalue decay for the compact infinite matrix with entries
+$(mn)^\sigma/\lcm(m,n)^\tau$ under conditions including
+$\rho=\tau-2\sigma>0$. Here $\sigma=s$, $\tau=2s$ and $\rho=0$.
+We use a damping parameter tending to zero and enforce a hard cutoff
+on the indices. The count in this paper concerns a growing level in a
+finite section. For the different question of limiting spectral
+distributions of multiplicative Toeplitz sections see \cite{NP}.
+
+For unrestricted sets of integers the work of Aistleitner, Berkes
+and Seip \cite{ABS} and Lewko and Radziwi\l\l{} \cite{LR} includes
+bounds at a different exponential scale. Bondarenko and Seip
+\cite{BS} treat the critical half, Bondarenko, Hilberdink and Seip
+\cite{BHS} treat exponents below it, and Yang
+\cite[Theorem 1.2]{Yang} studies a regime tending to one. We keep the
+exponent fixed in the open interval and take the entire initial
+segment. In particular we make no assertion of uniformity at either end.
+
+\paragraph{Method.}
+The same scalar minimization controls both sides of the spectral
+estimate. On the lower side, mixing squared local coordinates fixes the
+logarithmic cost exactly. A probability law on \emph{pairs} of exponents
+then measures the form retained under projection. For the counting
+function, one removes a small set of coordinates for the upper bound
+and creates a large subspace using fresh primes for the lower bound.
+
+A large norm alone need not give large values on a substantial set.
+Below the threshold we can afford many prime copies of each finite
+test. At equality we put the randomization into the Fourier coefficients
+and the test coefficients together. The simultaneous sum and product
+constraints in the fourth moment are familiar from random multiplicative
+polynomials \cite[(2.3)]{BNR}. We need a real test, a bound for its
+reflected term and an estimate valid for all later assignments of
+frequencies. In both constructions we make deterministic choices against
+a decreasing sequence of continuous weights.
+
+\section{Statements and common hypotheses}\label{sec:statement}
+
+\statedscope
+
+Write $L=\log N$, $b=\log L$ and use natural logarithms throughout.
+Use $Z_s=\sum_{j\ge1}j^{-2s}<\infty$. For $1\le m,n\le N$ put
+\[
+ G_s(m,n)=\frac{\gcd(m,n)^{2s}}{(mn)^s},\qquad
+ G_s(N)=(G_s(m,n))_{m,n\le N}.
+\]
+Write its eigenvalues in decreasing order as
+$\lambda_1\ge\cdots\ge\lambda_N>0$. For a nonnegative, finitely
+supported real unit vector $v$ on $\{0,1,\ldots\}$ define
+\[
+ A(v)=2\sum_{j\ge0}v_jv_{j+1},\qquad m(v)=\sum_{j\ge0}jv_j^2,\qquad
+ F(r)=\sup_v\{A(v)-r m(v)\}\quad(r>0).
+\]
+For $c>0$ set
+\begin{equation}\label{eq:C}
+ J(c)=\int_0^\infty x^{-s}F(cx^s)\,dx,\qquad
+ C_s=\inf_{c>0}\{c+J(c)\}.
+\end{equation}
+
+\begin{theorem}[Spectral edge and multiplicity]\label{th:spectrum}
+As $N\to\infty$,
+\begin{align}
+ \log\lambda_1&=(C_s+o(1))T_s(N),\label{eq:edge}\\
+ \#\{j : \log\lambda_j\ge uT_s(N)\}
+   &=N^{1-(u/C_s)^{1/(1-s)}+o(1)}\qquad(0<u<C_s).\label{eq:count}
+\end{align}
+In \eqref{eq:count}, $u$ is fixed. There is no claim at $u=C_s$.
+\end{theorem}
+
+Use $e(x)=\exp(2\pi\ii x)$ and
+$\widehat{f}(j)=\int_0^1 f(x)e(-jx)\,dx$. Denote the class above,
+including $\widehat{f}(0)=0$, by $\F_s$. Define
+\begin{equation}\label{eq:cos}
+ f_s(x)=\sqrt{2}\sum_{j\ge1}j^{-s}\cos(2\pi jx)
+ \quad\text{in }L^2,\qquad
+ S_M(f,a)(x)=\sum_{n=1}^M a_nf(nx).
+\end{equation}
+Thus $f_s\in\F_s$. The two senses of unboundedness mean
+$\sup_M\|S_M\|_2=\infty$ and $\sup_M|S_M(x)|=\infty$ for almost every
+$x$, respectively. Positive integer dilations preserve normalized
+Lebesgue measure on the circle, so the assertions are independent of
+null-set changes. The exclusion of the constant mode is necessary, as
+seen by taking $f=1$ and $a_n=1/n$.
+
+\begin{theorem}[Natural dilates]\label{th:dilate}
+\textup{(a)} For every $K>C_s$, every $f\in\F_s$ and every sequence
+meeting the budget at $K$, the sums \eqref{eq:cos} converge in $L^2$
+and almost everywhere to the same limit.
+
+\textup{(b)} There is one real sequence meeting the budget
+simultaneously for all $K<C_s$ for which $S_M(f_s,a)$ is unbounded in
+both senses. The infima of the sufficient constants for universal norm
+and for universal almost-everywhere convergence both equal $C_s$.
+\end{theorem}
+
+
+To specify the two corrections put $q=1/s$, $a=q-1\in(0,1)$.
+In scalar formulas $a$ denotes this exponent, and we write $a_n$ for
+coefficients. Define, for $0<\alpha<1$,
+\begin{align}
+ H(\alpha)&=\int_0^\infty r^{\alpha-1}F(r)\,dr,\qquad
+ h(\alpha)=\log H(\alpha),\label{eq:H}\\
+ \Phi(\alpha)&=1+(1+\alpha)h'(\alpha)
+             -\log\big(\alpha(1+\alpha)H(\alpha)\big).\label{eq:Phi}
+\end{align}
+Use the log price $\ell=\log c$ and set
+\begin{align}
+ W_\ell(v)&=\exp((1-s)v)F(\exp(\ell+sv)),\nonumber\\
+ P_1(v)&=-q(v+1),\quad
+ P_2(v)=\tfrac12 q(q+1)v^2+q(2q+1)v+q^2,\label{eq:poly}\\
+ A_i(\ell)&=\int_\R P_i(v)W_\ell(v)\,dv\quad(i=1,2).\nonumber
+\end{align}
+Write $c_*=(aJ(1))^s$, $\ell_*=\log c_*$, $J_*=J(c_*)$ and
+$A_i^*=A_i(\ell_*)$. A prime on $A_i$ means differentiation in
+$\ell$. Put
+\begin{equation}\label{eq:B}
+ B_s=A_2^*-\frac{A_1'(\ell_*)^2}{2a q J_*},\qquad
+ M_s(b)=C_s+\frac{A_1^*}{b}+\frac{B_s}{b^2}.
+\end{equation}
+
+\begin{theorem}[Corrections and the critical budget]\label{th:critical}
+\textup{(a)} There is exactly one zero $a_0$ of $\Phi$ in $(0,1)$.
+With $s_0=1/(1+a_0)$ we have
+\[
+ 5/8<s_0<12/19,\qquad 8<C_{3/4}<25/3 .
+\]
+\textup{(b)} The spectral edge satisfies
+\begin{equation}\label{eq:full}
+ \frac{\log\lambda_1}{T_s(N)}=M_s(b)+O_s(b^{-3}).
+\end{equation}
+We have $A_1^*=-qJ_*\Phi(a)$. This is negative for $s<s_0$,
+positive for $s>s_0$ and zero at $s=s_0$, where $B_{s_0}>0$.
+
+\textup{(c)} Impose the budget at $K=C_s$. For $s<s_0$ the conclusion
+of Theorem~\ref{th:dilate}\textup{(a)} holds. For $s_0\le s<1$
+there exist one $f\in\F_s$ and one real sequence meeting this budget
+with $S_M(f,a)$ unbounded in both senses. There also exists a
+nonnegative sequence meeting this budget with $\sup_M\|S_M(f_s,a)\|_2
+=\infty$. The almost-everywhere counterexample at equality uses the
+tailored $f$.
+\end{theorem}
+
+\begin{corollary}[Triangular divisor operator]\label{cor:divisor}
+On $\C^N$ with its Euclidean norm let
+$(D_s a)(n)=\sum_{m\mid n}a_m(m/n)^s$ for $1\le n\le N$.
+Then $\log\|D_s\|_{2\to2}=(C_s/2+o(1))T_s(N)$. More precisely,
+\[
+ \frac{\log\|D_s\|_{2\to2}}{T_s(N)}
+   =\tfrac12 M_s(b)+O_s(b^{-3}).
+\]
+\end{corollary}
+
+\paragraph{Prime inputs.}
+Theorem~\ref{th:spectrum}, Theorem~\ref{th:dilate} and the leading
+statement of Corollary~\ref{cor:divisor} use only
+$\pi(x)\log x/x\to1$ for prime distribution. For \eqref{eq:full},
+Theorem~\ref{th:critical}(c) and the refined corollary we use
+\begin{equation}\label{eq:pnt}
+ \pi(x)=\Li(x)+O(x\exp(-c_0\sqrt{\log x})),\quad
+ \Li(x)=\int_2^x\frac{dt}{\log t},\quad c_0>0,
+\end{equation}
+the classical estimate in \cite[Theorem 6.9, (6.14)]{MV}.
+The crossing, its enclosures and the sign computation use neither
+prime input. Throughout, implicit constants may depend on fixed
+auxiliary parameters. We specify when the final constants depend only
+on $s$.
+
+\section{The local problem and the change of sign}\label{sec:local}
+
+\subsection{Finite chains}
+Cauchy's inequality gives $0\le A(v)\le 2\min(1,\sqrt{m(v)})$, by
+bounding $\sum_{j\ge1}v_j^2$ both by one and by $m(v)$. Hence
+\begin{equation}\label{eq:Fbd}
+ 0<F(r)\le \min(2,1/r).
+\end{equation}
+Indeed, $2\sqrt m-rm\le1/r$ and the trial vector proportional to
+$(r,1)$ gives $F(r)\ge r/(1+r^2)$. The supremum of the affine
+functions is decreasing in the weak sense and convex, hence continuous
+on the open ray. Write $F_D$ for the maximum over $0\le j\le D$.
+The maximum exists by compactness of the finite-dimensional feasible set.
+
+\begin{lemma}\label{lem:cut}
+For every integer $D\ge0$ and every $r>0$,
+$0\le F(r)-F_D(r)\le 2/(D+1)$.
+\end{lemma}
+\begin{proof}
+Extend a finite test by zeros. Slide windows of $D+1$ consecutive sites
+over it, including windows that start to the left of zero. In each
+window move its nonnegative sites down by the nonnegative part of the
+starting index, padding with zeros. This never increases the site
+cost. The sum of the squared norms is $D+1$, each original site being
+counted that many times. Each adjacent pair occurs $D$ times. The sum
+of the window gains is thus at least $D A(v)-(D+1)r m(v)$ and at most
+$(D+1)F_D(r)$ by homogeneity, including zero vectors. Use $A(v)\le2$.
+\end{proof}
+
+\subsection{Mellin coordinates}
+The substitution $r=cx^s$ gives
+\[
+ J(c)=q c^{-a}H(a),\qquad
+ J(\exp\ell)=\int_\R W_\ell(v)\,dv .
+\]
+All integrals converge by \eqref{eq:Fbd}. The strictly convex function
+$g(\ell)=\exp\ell+J(\exp\ell)$ has its unique minimum at $\ell_*$
+since $c_*^{1+a}=aJ(1)$. In particular
+\begin{equation}\label{eq:station}
+ c_*=aJ_*,\qquad C_s=c_*+J_*=\frac{c_*}{1-s},\qquad
+ g''(\ell_*)=a q J_* .
+\end{equation}
+In the variable $t=\log r$, the measure with density
+$\exp(\alpha t)F(\exp t)/H(\alpha)$ is a probability measure. On any
+compact subinterval of $0<\alpha<1$ the unnormalized density has
+uniformly exponential tails. Differentiation under the integral is
+therefore valid to every fixed order. Its mean and variance are
+$\mu=h'(\alpha)$ and $V=h''(\alpha)$.
+
+\begin{lemma}\label{lem:curve}
+The function $\log(\alpha H(\alpha))$ is convex on $(0,1)$.
+In particular $h''(\alpha)\ge1/\alpha^2$ and $\Phi'(\alpha)>0$ there.
+\end{lemma}
+\begin{proof}
+For a layer-cake proof, let $d(y)$ be the length of the initial interval
+$\{r>0:F(r)>y\}$. Tonelli gives
+$\alpha H(\alpha)=\int_0^2 d(y)^\alpha\,dy$, so H\"older gives
+logarithmic convexity.
+
+Here is a difference-of-layers proof of the curvature bound, used in
+the formalization. For $u>0$, put $z=\exp(-\alpha u)$. The difference
+$F(\exp t)-F(\exp(t+u))$ is nonnegative. Multiply it by
+$(t-m)^2\exp(\alpha t)$, integrate and translate the second integral.
+After division by $H(\alpha)$ this reads
+\[
+ z\{V+(\mu-m-u)^2\}\le V+(\mu-m)^2 .
+\]
+Taking $m=\mu+zu/(1-z)$ gives $zu^2\le(1-z)^2 V$.
+Letting $u\downarrow0$ proves the bound. Finally
+\[
+ \Phi'(\alpha)=(1+\alpha)V-\frac1\alpha-\frac1{1+\alpha}
+ \ \ge\ \frac1{\alpha^2}-\frac1{1+\alpha}>0 .\qedhere
+\]
+\end{proof}
+
+
+For $0<r\le1$ we have $F(r)\ge1/2$ by monotonicity, and for $r\ge1$
+the two-site test gives $F(r)\ge1/(2r)$. Near zero, $\alpha H(\alpha)$
+is bounded above and away from zero. By the lemma,
+$h'(\alpha)+1/\alpha$ is bounded above to the left of $1/2$.
+Thus $\Phi(\alpha)\to-\infty$ at zero. Near one, $H(\alpha)\ge
+1/(2(1-\alpha))$. Convexity gives
+$h'(\alpha)\ge(h(\alpha)-h(1/2))/(\alpha-1/2)$ for $\alpha>1/2$,
+so $\Phi(\alpha)\to+\infty$ there. This proves existence and uniqueness
+of $a_0$ independently of the rational bounds proved in
+Section~\ref{sec:certificate}.
+
+\subsection{The two coefficients}
+Under the probability measure $W_\ell(v)\,dv/J(\exp\ell)$ the variable
+$v=q(t-\ell)$ has mean $m_\ell=q(h'(a)-\ell)$ and variance $q^2 h''(a)$.
+Consequently
+\begin{align}
+ A_1(\ell)&=-qJ(\exp\ell)(m_\ell+1),\qquad
+ A_1'(\ell)=-a A_1(\ell)+q^2J(\exp\ell),\label{eq:diff}\\
+ A_2(\ell)&=J(\exp\ell)\left(P_2(m_\ell)
+              +\tfrac12 q(q+1)q^2h''(a)\right).\nonumber
+\end{align}
+In particular these functions are smooth in $\ell$ without any
+differentiation of $F$. Since $q\ell_*=\log(aqH(a))$, we have
+$m_{\ell_*}+1=\Phi(a)$. This proves the asserted signs of $A_1^*$,
+as $a$ decreases with $s$. At the zero, $m_{\ell_*}=-1$ and
+$A_1'(\ell_*)=q^2J_*$. Substitution into \eqref{eq:B} gives
+\begin{equation}\label{eq:positive}
+ B_s=\frac{qJ_*}{2}
+ \left((q+1)(q^2h''(a)-1)-\frac{q^2}{a}\right)
+ \quad\text{when }\Phi(a)=0 .
+\end{equation}
+Multiplying the expression in parentheses by $a^2$ gives at least
+$2+4a-a^3>0$. This calculation includes the cost of moving the
+minimizer.
+
+\section{A uniform prime sum}\label{sec:prime}
+
+It is convenient to allow a real log-index budget $L\to\infty$.
+Write $b=\log L$ and $\mathcal T=L^{1-s}/b$, so
+$\mathcal T=T_s(N)$ when $L=\log N$ and $N\ge16$. Fix
+$0<\eps\le1/10$ and use the window
+\[
+ X=L^{1-\eps},\quad Y=L^{1+\eps},\quad
+ \PP=\{p\text{ prime}: X<p\le Y\},\qquad
+ I=[\ell_*-1,\ell_*+1].
+\]
+For $\ell\in I$ put
+\begin{equation}\label{eq:prime}
+ t=\frac{\exp\ell}{L^s b},\qquad k_t(x)=x^{-s}F(t x^s\log x),\quad
+ R_b(\ell)=\exp\ell+\mathcal T^{-1}\sum_{p\in\PP}k_t(p).
+\end{equation}
+Here and below $tL=\mathcal T\exp\ell$.
+
+\begin{proposition}\label{prop:prime}
+Uniformly for $\ell\in I$, the ordinary prime number theorem gives
+$R_b(\ell)=g(\ell)+o(1)$. With \eqref{eq:pnt} we have
+\begin{equation}\label{eq:proxy}
+ R_b(\ell)=g(\ell)+b^{-1}A_1(\ell)+b^{-2}A_2(\ell)
+             +O_{s,\eps}(b^{-3}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first isolate the prime input. For $X\ge2$, suppose
+$|\pi(x)-\Li(x)|\le\delta\Li(x)$ throughout $[X,Y]$. For a continuous
+nonnegative nonincreasing weight $k$ the difference between
+$\sum_{X<p\le Y}k(p)$ and $\int_X^Y k(x)\,dx/\log x$ is at most
+\begin{equation}\label{eq:abel}
+ \delta\left(\int_X^Y k(x)\frac{dx}{\log x}+2\Li(X) k(X)\right)
+\end{equation}
+in absolute value. Indeed at height $0<y\le k(X)$ take the last
+$x_y$ with $k(x_y)\ge y$. The two counts up to this height are
+$\pi(x_y)-\pi(X)$ and $\Li(x_y)-\Li(X)$. Integrate their difference
+in $y$. This argument counts the right endpoint even when it is
+prime, and permits a constant piece of $k$.
+
+We apply \eqref{eq:abel} to $k_t$, which is decreasing since $F$ is
+nonnegative and decreasing. Integration by parts gives
+$\Li(x)\sim x/\log x$ (split the integral of $1/\log^2 x$ at
+$\sqrt x$). Thus $\delta=o(1)$ suffices for the first assertion and
+\eqref{eq:pnt} gives $\delta=O_{s,\eps}(b^{-4})$ for the second.
+The extra endpoint term divided by $\mathcal T$ is
+$O_{s,\eps}(L^{-\eps(1-s)})$. It remains to evaluate the normalized
+integral, in particular showing it is bounded.
+
+Set $x=L\exp z$, then
+\[
+ v=z+q\log(1+z/b),\qquad
+ \frac{dv}{dz}=1+\frac{q}{b+z}.
+\]
+For $|z|\le\eps b$ and large $b$ the map is increasing and preserves
+the sign, with $|z|\le |v|$. If $V_b$ is its image interval, then
+\begin{align}
+ \mathcal T^{-1}\int_X^Y k_t(x)\frac{dx}{\log x}
+   &=\int_{V_b} W_\ell(v)\,R(z,b)\,dv,\label{eq:warp}\\
+ R(z,b)&=\frac{(1+z/b)^{-q}}{1+q/(b+z)}.\nonumber
+\end{align}
+Indeed $\exp(sv)=\exp(sz)(1+z/b)$, and the power $-q$ combines
+the log denominator with the change in $\exp((1-s)z)$.
+
+For clarity, put $w=1/b$. The following estimate is uniform even when
+$|z|$ grows proportionally to $b$:
+\begin{equation}\label{eq:polyb}
+ R(z,b)=1+wP_1(v)+w^2P_2(v)
+       +O_s\big(w^3(1+|v|)^3\big).
+\end{equation}
+To verify it, write the ratio as
+$(1+zw)^{1-q}/(1+(z+q)w)$. For large $b$, $|zw|\le1/10$ and
+$|(z+q)w|\le1/2$. The ordinary Taylor remainders in these two
+arguments are bounded by constants times their cubed absolute values.
+Multiplication gives coefficients $-q(z+1)$ and
+\[
+ \tfrac12q(q+1)z^2+q(q+1)z+q^2 .
+\]
+Since $v=z+qzw+O_s(z^2w^2)$, replacing $-q(z+1)w$ by
+$-q(v+1)w$ requires adding $q^2zw^2$. Replacing $z$ by $v$ in
+the resulting quadratic costs $O_s(w^3(1+|v|)^3)$, proving
+\eqref{eq:polyb}.
+
+By \eqref{eq:Fbd} the density $W_\ell(v)$ is bounded on the negative
+half-line by $2\exp((1-s)v)$, and on the positive half-line by
+$\exp(-\ell+(1-2s)v)$. The error in \eqref{eq:polyb} integrates to
+$O_s(b^{-3})$. The interval $V_b$ contains $[-\eps b,\eps b]$, so
+extending the polynomial integrals to $\R$ costs
+$O_{s,\eps}(b^{-3})$, by exponential decay. Now \eqref{eq:poly}
+and \eqref{eq:abel} prove both assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:minimum}
+The minimum of $R_b$ on $I$ is $C_s+o(1)$ under the ordinary prime
+number theorem and $M_s(b)+O_{s,\eps}(b^{-3})$ under \eqref{eq:pnt}.
+\end{lemma}
+\begin{proof}
+The first conclusion follows by uniform convergence. For the second,
+replacing $R_b$ by the polynomial model in \eqref{eq:proxy} changes
+its minimum by at most the uniform error. Every minimizing log price
+of this model tends to $\ell_*$ by compactness and strict minimality
+of $g$ there. For $y=\ell-\ell_*$, $D=a qJ_*>0$ and
+$\beta=-A_1'(\ell_*)/D$, Taylor's theorem and \eqref{eq:station}
+write the model near the minimum as
+\[
+ M_s(b)+\tfrac12 D(y-\beta w)^2+O_s((|y|+w)^3).
+\]
+Testing $y=\beta w$ gives the upper bound. For
+$|y|+w\le2(1+|\beta|)w$ the remainder is $O_s(w^3)$.
+Otherwise $|y-\beta w|\ge(|y|+w)/2$, and for sufficiently small
+$|y|+w$ the square absorbs the error. This gives the lower bound
+without differentiating a prime-sum error.
+\end{proof}
+
+
+\newpage
+\section{Passing to the finite matrix}\label{sec:edge}
+
+For a real finitely supported sequence $v$ on the positive integers
+write $\mathcal G_s(v)=\sum_{m,n}v_mv_nG_s(m,n)$.
+For each prime put $z_p=p^{-s}$. The common prime factorization gives
+\begin{equation}\label{eq:tensor}
+ G_s(m,n)=\prod_p z_p^{|\nu_p(m)-\nu_p(n)|},
+\end{equation}
+where $\nu_p$ denotes the exponent of $p$. The finite chain
+$(z^{|i-j|})_{0\le i,j\le D}$ for $0<z<1$ is positive definite.
+Indeed in an orthonormal basis $(e_i)$ the recursion $w_0=e_0$,
+$w_i=zw_{i-1}+\sqrt{1-z^2}\,e_i$ gives linearly independent unit
+vectors with this Gram matrix. Finite tensor products are positive
+definite by taking products of eigenbases. Every finite section of
+\eqref{eq:tensor} is a principal submatrix of such a tensor product.
+
+\subsection{The upper estimate without a cutoff error}
+Give prime $p$ a positive price $t_p$. Dampen the chain on both sides
+by the diagonal $\exp(-i t_p\log p/2)$, where $i$ is the site number.
+For $z=z_p$ and $\tau=t_p\log p$ its largest Rayleigh quotient is
+the maximum, over nonnegative unit vectors $y$, of
+\[
+ \frac{Q(y)}{H_y},\qquad
+ Q(y)=\sum_{i,j}y_i y_j z^{|i-j|},\qquad
+ H_y=\sum_i \exp(i\tau)y_i^2 .
+\]
+Indeed one may take absolute values and normalize the damped vector.
+Cauchy's inequality on each shifted diagonal gives
+$Q(y)\le1+z A(y)+2z^2/(1-z)$. Since $H_y\ge1+\tau m(y)$,
+\[
+ \frac{Q(y)}{H_y}-1
+ \le\frac{z A(y)-\tau m(y)+2z^2/(1-z)}{H_y}
+ \le zF(\tau/z)+\frac{2z^2}{1-z}.
+\]
+In the last step we majorize the numerator by a nonnegative bound
+before using $H_y\ge1$. The resulting bound on the log eigenvalue
+holds at every chain length. In particular no Taylor remainder in
+$i\tau$ occurs.
+
+If a set of indices satisfies $\sum_p t_p\nu_p(n)\log p\le U$, the
+corresponding principal submatrix has logarithmic norm at most
+\begin{equation}\label{eq:damper}
+ U+\sum_p p^{-s}F(t_p p^s\log p)+O_s(1).
+\end{equation}
+To see this, embed its coordinates by their exponent tuples and
+extend by zero. The inverse diagonal costs at most $\exp(U/2)$ in
+norm on either side. Multiply the local norm bounds, using
+$\sum_{p}z_p^2/(1-z_p)<\infty$. One may restrict to the finitely
+many relevant primes or add nonnegative terms.
+
+Use $t_p=t$ from \eqref{eq:prime} for $p\le Y$ and $t_p=t/b^4$
+above $Y$. By \eqref{eq:Fbd} and comparison with sums over integers,
+the contributions from $p\le X$ and $p>Y$ are respectively
+\[
+ O_s(X^{1-s}),\qquad
+ O_s\big(b^4 L^s Y^{1-2s}\big).
+\]
+For the latter we used $\log p\ge b$. Both are
+$o_{s,\eps}(\mathcal T/b^j)$ for every fixed $j$.
+For $1\le n\le\exp L$ we can take $U=tL$. This gives the upper
+estimate
+\begin{equation}\label{eq:top}
+ \log\lambda_1(G_s(\lfloor\exp L\rfloor))
+ \le\mathcal T\left(\min_{\ell\in I} R_b(\ell)+O_{s,\eps}(b^{-3})\right).
+\end{equation}
+
+\subsection{Fixing the mean cost}
+For the lower estimate only primes of $\PP$ will occur. Use a cap
+$D=\lceil L^\eps\rceil$, a reserve $\rho=L/b^4$ and target cost
+$M=L-2\rho$. Take one nonnegative unit vector $v_p$ on $0,\ldots,D$
+per prime. Write
+\[
+ U(v)=\sum_{p\in\PP}z_p A(v_p),\qquad
+ V(v)=\sum_{p\in\PP}m(v_p)\log p .
+\]
+Consider the continuous function of the price
+\[
+ B(t)=tM+\sum_{p\in\PP}z_p F_D(t\log p/z_p)
+     =\max_v\{U(v)+t(M-V(v))\}.
+\]
+Uniformly for the prices in \eqref{eq:prime}, Lemma~\ref{lem:cut}
+shows
+\[
+ 0\le\mathcal T R_b(\ell)-B(t)
+ \le 2t\rho+O_s(Y^{1-s}/D)=O_{s,\eps}(\mathcal T/b^4).
+\]
+Here $Y^{1-s}/D\le L^{1-s-s\eps}$. By
+Proposition~\ref{prop:prime} and strict minimality in \eqref{eq:station},
+the minimum on this price interval occurs at an interior price $t_0$
+for all large $L$.
+
+There is a choice with $V(v)=M$ and $U(v)\ge B(t_0)-1$.
+Indeed take maximizers at $t_0-h$ and $t_0+h$ for a sufficiently
+small $h>0$ inside the interval. Comparing their affine functions
+at $t_0$ with $B(t_0)$ shows that their costs are respectively at
+least and at most $M$. Both affine values at $t_0$ are at least
+$B(t_0)-1$ if $h(1+|M|+D\sum_{p\in\PP}\log p)\le1$.
+Interpolate the \emph{squares} of the site coordinates, with the
+same mixing parameter at every prime, and take nonnegative square
+roots. This gives the required cost by linearity, including the case
+of equal costs. Each adjacency contribution is concave in the squares
+by Cauchy's inequality for two coordinates, so the affine value at
+$t_0$ remains at least $B(t_0)-1$.
+
+
+\subsection{Projecting a pair of indices}
+Take the product vector with coordinates $\prod_p v_{p,i_p}$ indexed
+by $n=\prod_{p\in\PP}p^{i_p}$. Its squared norm is one. Its full
+form is $Q=\prod_{p\in\PP}Q_p$, with
+$Q_p=\sum_{i,j}v_{p,i}v_{p,j}z_p^{|i-j|}\ge1+z_p A(v_p)$.
+In particular
+\begin{equation}\label{eq:profit}
+ \log Q\ge U(v)-4\sum_{p\in\PP} z_p^2.
+\end{equation}
+To measure the loss of form under projection, draw a pair of sites
+at each prime, independently across primes, with probabilities
+\begin{equation}\label{eq:pair}
+ \Prob(i_p=i,j_p=j)=v_{p,i}v_{p,j}z_p^{|i-j|}/Q_p .
+\end{equation}
+The retained fraction of $Q$ is exactly the probability that
+\emph{both} indices belong to the retained set.
+
+The diagonal has mass $1/Q_p$ and there the conditional law is
+$v_{p,i}^2$. Since $Q_p-1\le 2z_p/(1-z_p)$, the shift in either
+marginal mean from $m(v_p)$ is at most $2Dz_p/(1-z_p)$.
+Thus for $Z=\sum i_p\log p$ and likewise for the other marginal,
+\begin{align*}
+ |\E Z-M|&\ll_s b D Y X^{-s}\ll_s b L^{1+2\eps-s(1-\eps)}=o(\rho),\\
+ \Var Z &\le \sum_{p\in\PP}D^2\log^2 p\ll b^2 L^{1+3\eps}.
+\end{align*}
+For large $L$ the mean lies in $[\rho,L-\rho]$. Chebyshev's
+inequality for each marginal bounds the probability of missing
+$0<Z\le L$ on either side by $2\Var Z/\rho^2\le1/b$ in total.
+No independence of the two sites at the same prime is needed.
+
+\begin{proposition}\label{prop:witness}
+For every fixed $0<\eps\le1/10$ and all large $L$ there is a nonzero
+nonnegative vector $v$ of norm at most one supported on integers
+$1<n\le\exp L$ with all prime factors in $\PP$ and with
+\begin{equation}\label{eq:witness}
+ \log\mathcal G_s(v)\ge
+ \mathcal T\left(\min_{\ell\in I}R_b(\ell)-O_{s,\eps}(b^{-3})\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Project the product just constructed. Its form is at least
+$(1-1/b)Q$. Apply \eqref{eq:profit}, the lower bound for $U(v)$
+before projection and the comparison for $B(t_0)$. The bounded
+loss in the logarithm is $o(\mathcal T/b^3)$.
+\end{proof}
+
+The Rayleigh quotient of the projected vector is at least its form.
+Taking $\eps=1/10$, \eqref{eq:top}, \eqref{eq:witness} and
+Lemma~\ref{lem:minimum} prove \eqref{eq:edge} and \eqref{eq:full}.
+This proves the spectral edge assertions with errors depending only
+on $s$ in the refined formula.
+
+
+\section{Counting high eigenvalues}\label{sec:count}
+
+We use a crude estimate for the number of possible small-prime parts.
+For all $L'\ge L$ with $L$ large,
+\begin{equation}\label{eq:sparse}
+ \#\{m\le\exp L':p\mid m\Rightarrow p\le Y\}
+ \le \exp(2\eps L')\prod_{p\le Y}(1-p^{-2\eps})^{-1}
+ \le \exp(3\eps L').
+\end{equation}
+Indeed sum $(\exp(L')/m)^{2\eps}$ over supported $m$. The logarithm
+of the product is $O_\eps(Y^{1-2\eps})=o(L)$ by comparison with
+integers. In particular \eqref{eq:sparse} bounds the support size
+in Proposition~\ref{prop:witness}.
+
+\begin{proof}[Proof of \eqref{eq:count}]
+Put $d_*=(u/C_s)^{1/(1-s)}\in(0,1)$. First fix $0<d<d_*$,
+use $L=d\log N$ and let $m(n)=\prod_{p\le Y}p^{\nu_p(n)}$.
+Delete every index $n$ with $\log m(n)>L$. There are at most
+$N^{1-d+3\eps}$ such indices, by \eqref{eq:sparse} with $L'=\log N$
+and the bound $N/m$ for multiples of $m>\exp L$.
+
+On the remaining coordinates, \eqref{eq:damper} applies with the
+prices used for \eqref{eq:top}, $\ell=\ell_*$ and
+$U=t L+(t/b^4)\log N$. The extra term is $o(\mathcal T)$.
+The logarithmic norm is thus at most
+\[
+ (C_s+o(1))\mathcal T
+   =(C_sd^{1-s}+o(1))T_s(N)<uT_s(N).
+\]
+If the high eigenspace had dimension larger than the number deleted,
+its intersection with the remaining coordinate space would contain
+a nonzero vector, contrary to this strict inequality. This gives
+the upper exponent by taking $\eps\downarrow0$ and $d\uparrow d_*$.
+
+Now fix $d_*<d<1$ and take the witness of
+Proposition~\ref{prop:witness} at $L=d\log N$, $\eps=1/10$.
+Use copies on $pn$ with $N^{1-d}/2<p\le N^{1-d}$ prime. These
+primes exceed $Y$ for large $N$, so all copies fit and their supports
+are disjoint. On a linear combination with coefficients $h_p$ the
+squared norm is $\|v\|_2^2\sum_p h_p^2$. By \eqref{eq:tensor} the
+form equals
+\[
+ \mathcal G_s(v)\left(\sum_p(1-p^{-2s})h_p^2+
+                    \left(\sum_p p^{-s}h_p\right)^2\right).
+\]
+Thus every nonzero combination has log Rayleigh quotient at least
+$(C_s d^{1-s}+o(1))T_s(N)>uT_s(N)$. Intersecting with the orthogonal
+complement of the high eigenspace shows that the count is at least
+the number of copies, $N^{1-d+o(1)}$ by the prime number theorem.
+Let $d\downarrow d_*$.
+\end{proof}
+
+\section{The triangular divisor norm}\label{sec:divisor}
+\begin{proof}[Proof of Corollary~\ref{cor:divisor}]
+Summing over common multiples of
+$m$ and $n$ gives
+\begin{equation}\label{eq:D}
+ (D_s^*D_s)_{mn}=G_s(m,n)\sum_{j\le N/\lcm(m,n)}j^{-2s}.
+\end{equation}
+In the complex quadratic form take absolute values of the input
+coordinates. The upper bound is $\|D_s\|^2\le Z_s\lambda_1(G_s(N))$.
+
+Put $L=\log N$, $b=\log L$, $b'=b-b^{-3}$ and $L'=\exp b'$.
+Use the nonnegative witness at $L'$ and extend by zero. On pairs
+with $\lcm(m,n)\le N$ the sum in \eqref{eq:D} includes $j=1$.
+On the missing pairs put $\sigma=(s+1/2)/2\in(1/2,s)$. Since
+$\sqrt{mn}\le\exp L'$,
+\[
+ \frac{G_s(m,n)}{G_\sigma(m,n)}
+ =\left(\frac{\sqrt{mn}}{\lcm(m,n)}\right)^{2(s-\sigma)}
+ \le\exp\big(-2(s-\sigma)(L-L')\big).
+\]
+The missing form is at most the last exponential times
+$\lambda_1(G_\sigma(N))$, hence at most one eventually by
+\eqref{eq:edge}, since $L-L'\gg L/b^3$. It follows that
+$\|D_s\|^2\ge\mathcal G_s(v)-1$.
+
+The factor $(L')^{1-s}/b'$ is $T_s(N)(1+O_s(b^{-3}))$, and
+$M_s(b')=M_s(b)+O_s(b^{-3})$. Apply \eqref{eq:witness} and
+Lemma~\ref{lem:minimum} at $L'$ for the respective conclusions.
+The form tends to infinity, and bounded errors after taking
+logarithms are negligible at the stated precision.
+\end{proof}
+
+
+\newpage
+\section{Convergence from a spectral saving}\label{sec:converge}
+
+Work on the circle with Haar probability, equivalently on the unit
+interval with Lebesgue measure. We record the Fourier facts with the
+normalizations needed in both constructions. For complex $c_j$,
+$j\ge1$, with $\sum|c_j|^2<\infty$, put
+\[
+ f[c]=\sum_{j\ge1}2\re(c_j e(jx))\quad\text{in }L^2 .
+\]
+Orthogonality gives squared norm $2\sum|c_j|^2$, positive Fourier
+coefficients $c_j$ and zero mean. Conversely every real function in
+$\F_s$ has this representation by completeness of the characters
+(trigonometric polynomials are dense in the continuous functions and
+these are dense in $L^2$). Dilating by a positive integer is an isometry
+by splitting the unit interval into equal parts. Thus one may first
+compute the correlation of finite polynomials and then pass to the
+limit in $L^2$. For $g=\gcd(m,n)$ the only positive-frequency matches
+are $(jn/g,jm/g)$ for $j\ge1$. It follows that
+\begin{align}
+ |\langle f(mx),f(nx)\rangle|&\le2B^2 Z_s G_s(m,n)
+              &&(f\in\F_s),\label{eq:gram}\\
+ \langle f_s(mx),f_s(nx)\rangle&= Z_s G_s(m,n).&&\label{eq:exact}
+\end{align}
+Indeed the correlation is twice the real part of the sum of the
+matched coefficient products, conjugating the second. For $f_s$
+these coefficients are $c_j=j^{-s}/\sqrt{2}$. In particular the first
+match alone gives the lower bound $G_s(m,n)$ used below.
+
+Let $I_j=[2^j,2^{j+1})\cap\N$, $N=2^{j+1}$, and let $M_j(x)$ be
+the maximum absolute prefix sum on $I_j$, including the empty prefix.
+At each of the $j+1$ scales of the binary partition of $I_j$, the squared
+maximum over the intervals at that scale is bounded by the sum of
+squared absolute values over those intervals. By \eqref{eq:gram}
+each such integral is at most $2B^2Z_s\lambda_1(G_s(N))$ times the
+squared coefficient mass on that interval. Every prefix is a disjoint
+union of at most one interval of each length, by the binary expansion
+of its size. Hence
+\begin{equation}\label{eq:max}
+ \|M_j\|_2\le(j+1)
+ \left(2B^2 Z_s\lambda_1(G_s(N))\sum_{n\in I_j}a_n^2\right)^{1/2}.
+\end{equation}
+
+Suppose $K>0$ and eventually
+$\log\lambda_1(G_s(N))\le (K-2/b^2)T_s(N)$.
+For $N/2\le n\le N$ we have
+$T_s(n)\ge (1-O_s(1/\log N))T_s(N)$ by the formula for $T_s$.
+Since $T_s(N)/b^2$ grows faster than $\log(j+1)$,
+\[
+ (j+1)^8\lambda_1(G_s(N))\le \exp(KT_s(n))
+\]
+throughout each sufficiently late block. The budget and
+\eqref{eq:max} give $\sum_j\|M_j\|_2<\infty$ by comparison with
+$\sum_{j\ge1}j^{-3}$. Thus the block sums form a convergent series
+in $L^2$, and $\sum_j M_j(x)<\infty$ almost everywhere by integration.
+The same majorants control all intervening prefixes, proving both
+convergences. The two limits agree almost everywhere by convergence
+in measure. The required spectral saving follows from \eqref{eq:edge}
+for $K>C_s$ and from \eqref{eq:full} with $A_1^*<0$ for $K=C_s$,
+$s<s_0$. This proves both positive assertions.
+
+\section{Turning finite choices into unbounded sums}\label{sec:selection}
+
+We give one selection argument for both converses. Each step uses
+only a finite uniform average, denoted by $\E$. The probability space
+of choices can change from step to step.
+
+\begin{lemma}\label{lem:hit}
+Let $R$ be a continuous weight on the circle with $0<R\le1$ and
+$d=\int R$. Suppose a finite nonempty menu offers real continuous
+polynomials $p$ and nonnegative numbers $W$, with
+\[
+ \E\int R p^2\ge d/4,\qquad \E\int p^4\le6,\qquad
+ \E W\le\eta d^2/2048,\qquad \eta>0 .
+\]
+Write $H_0(y)=\min(1/2,\max(0,y^2-1/16))$. Some choice satisfies
+$W\le\eta$ and $\int R(1-H_0(p))\le d-d^2/2048$.
+\end{lemma}
+\begin{proof}
+For $0\le t\le1$ we have
+$H_0(y)\ge t(y^2-1/16)-t^2y^4$ since $u-u^2\le1/4$.
+Taking $t=d/64$ gives
+$\E\int R H_0(p)\ge 3td/16-6t^2\ge d^2/1024$.
+Choose an entry with $\int R H_0(p)-W/\eta\ge d^2/2048$.
+Since $\int R H_0(p)\le1$, both conclusions follow.
+\end{proof}
+
+\subsection{The inductive requirements}
+At step $j=0,1,\ldots$ take $\eta_j=16^{-j}$. In the strict converse
+take $K_j=C_s(1-1/(j+1))$, and at equality take $K_j=C_s$.
+Require each choice to give a finite real coefficient block $(b_n)$
+supported beyond the preceding block, with
+\begin{equation}\label{eq:fee}
+ \sum_n b_n^2\exp(K_jT_s(n))\le\eta_j,\qquad
+ \left\|\sum_n b_n f(nx)-p(x)\right\|_2^2\le W .
+\end{equation}
+In the first construction $f=f_s$ is fixed. In the second a choice
+also prescribes a finite set of Fourier coefficients, and the error
+bound must hold for every permitted completion, including all future
+choices. The blocks can start beyond any prescribed finite index.
+
+Start with $R_0=1$. Use Lemma~\ref{lem:hit} with $R_j$ and $\eta_j$,
+choose the corresponding block, and put $R_{j+1}=R_j(1-H_0(p_j))$.
+Every weight is continuous and strictly positive. Its integral tends
+to zero by the quadratic decrease. The decreasing weights therefore
+tend to zero almost everywhere. If $|p_j(x)|>1/4$ only finitely often,
+the weights at $x$ would be eventually constant and positive. Thus
+\begin{equation}\label{eq:hits}
+ |p_j(x)|>1/4\quad\text{infinitely often for almost every }x .
+\end{equation}
+
+\subsection{A single infinite sequence}
+Put $a_n=2^jb_n$ on block $j$ and zero elsewhere. For each required
+$K$, eventually $K\le K_j$, so the budget follows from
+$\sum_j4^j\eta_j<\infty$. After completion of $f$, the normalized
+block sums $U_j=\sum_n b_nf(nx)$ differ from $p_j$ by errors with
+summable $L^2$ norms by \eqref{eq:fee}. In particular $U_j-p_j\to0$
+almost everywhere. Bounded natural sums at a point imply
+$U_j(x)\to0$ there, by taking the difference across the block and
+dividing by $2^j$. This contradicts \eqref{eq:hits} off a null set.
+A uniform norm bound on the natural sums would give
+$\sum_j\|U_j\|_2<\infty$, likewise impossible. It remains to supply
+the two finite menus.
+
+
+\section{A fixed cosine series below the threshold}\label{sec:copy}
+
+\begin{proof}[Proof of Theorem~\ref{th:dilate}\textup{(b)}]
+At a given step abbreviate $K_j=K$, $\eta_j=\eta$, $R_j=R$,
+$\int R=d>0$. Here $0\le K<C_s$. Choose $\delta,u>0$ with
+$K(1+u)<C_s-\delta$. Set $v_0=u/32$ and then take
+$0<\eps\le1/10$ so small that
+\begin{equation}\label{eq:cost}
+ 3\eps<(2s-1)v_0/2,\qquad 6\eps+8v_0<u/2 .
+\end{equation}
+Use Proposition~\ref{prop:witness} with this $\eps$ and $L$ tending to
+infinity. Its vector has support size $S\le\exp(3\eps L)$ by
+\eqref{eq:sparse}. Write $U(x)=\sum_n v_n f_s(nx)$ and truncate
+the cosine series in this expression at $H=\lceil\exp(v_0 L)\rceil$
+to obtain the real polynomial $P(x)$. By Cauchy's inequality,
+\eqref{eq:exact} and \eqref{eq:witness},
+\[
+ \|U-P\|_2^2\le S\sum_{m>H}m^{-2s}\ll_s S H^{1-2s}=o(1),\qquad
+ \|U\|_2^2\ge\exp((C_s-\delta)\mathcal T)
+\]
+for large $L$. Consequently $E=\int P^2\ge
+\exp((C_s-\delta)\mathcal T)/4$ eventually.
+
+Let $\mathcal R$ consist of the primes in
+$(\exp(uL)/2,\exp(uL)]$ and $J_0=\#\mathcal R\ge\exp(uL/2)$
+for large $L$, by the prime number theorem. For
+$V(x)=J_0^{-1}\sum_{p\in\mathcal R}P(px)^2$ we claim
+\begin{equation}\label{eq:scatter}
+ \int V=E,\qquad \int(V-E)^2\le 16 S^2 H^4/J_0=o(1).
+\end{equation}
+Indeed $P$ has sum of absolute Fourier coefficients at most
+$\sqrt{2S}\,H$. In $P^2-E$ the constant disappears and the absolute
+sum is at most $2S H^2$. For each fixed nonzero integer $k$,
+$J_0^{-1}\sum_{p\in\mathcal R}e(kpx)$ has norm $J_0^{-1/2}$
+because the frequencies are distinct. Summing these bounds proves
+\eqref{eq:scatter}, even with $4$ in place of $16$, by
+\eqref{eq:cost}. Collisions between different $k$ require no
+independence assumption.
+
+Use uniform independent signs $\xi_p$ as the menu. At the distinct
+indices $pn$ take $b_{pn}=\xi_p v_n/\sqrt{J_0 E}$ and set
+\[
+ p_\xi(x)=\frac1{\sqrt{J_0 E}}\sum_{p\in\mathcal R}\xi_pP(px).
+\]
+Here distinctness follows since $p>Y$ while $n$ has all prime
+factors at most $Y$. Pointwise the second moment of $p_\xi$ is $V/E$
+and the fourth moment is at most $3V^2/E^2$, since every sign must
+have even multiplicity and there are three pairings. By
+\eqref{eq:scatter}, for large $L$,
+\[
+ \E\int R p_\xi^2\ge d-1/E,\qquad
+ \E\int p_\xi^4\le3(1+1/E^2).
+\]
+Taking $W$ to be the actual squared norm of the error in
+\eqref{eq:fee} gives $\E W=\|U-P\|_2^2/E$ by sign orthogonality.
+This verifies all moment hypotheses of Lemma~\ref{lem:hit}.
+
+Every index exceeds the previous cutoff for large $L$ and is at most
+$\exp((1+u)L)$. The scale $t^{1-s}/\log t$ is eventually increasing
+in $t$, so $T_s(pn)\le(1+u)\mathcal T$ eventually. As
+$\sum b_{pn}^2\le1/E$, the weighted sum in \eqref{eq:fee} is at most
+$4\exp((K(1+u)-C_s+\delta)\mathcal T)$, which tends to zero.
+Section~\ref{sec:selection} now proves the simultaneous converse.
+Together with Section~\ref{sec:converge} it gives the two infima.
+\end{proof}
+
+\section{A real function at the critical budget}\label{sec:phase}
+
+Let $s\ge s_0$. Equations \eqref{eq:positive} and \eqref{eq:diff}
+give a constant $\gamma_s>0$ such that for all large $L$ the witness
+of Proposition~\ref{prop:witness} with $\eps=1/10$ satisfies
+\begin{equation}\label{eq:excess}
+ \mathcal G_s(v)\ge
+ \exp\big((C_s+\gamma_s/b^2)\mathcal T\big).
+\end{equation}
+Here we used the quantitative form of Lemma~\ref{lem:minimum}.
+The excess in the logarithm tends to infinity. We use no enlarged
+index interval.
+
+\subsection{A collision energy}
+At each step choose $L$ large enough that $X$ exceeds every earlier
+index and every earlier window prime. All current indices $n$ in the
+support of $v$ exceed one, so each has a prime factor greater than
+this previous cutoff. Let $\mathcal M$ be the union of the sets of
+positive divisors of the current $n$, including $1$. Its elements
+are supported on $\PP$. For $n$ in the support and $m\in\mathcal M$
+write
+\[
+ w_{nm}=v_n m^{-s},\qquad
+ B_k=\sum_{nm=k} w_{nm},\qquad E=\sum_k B_k^2.
+\]
+In the expansion of $E$, for each ordered pair $n,n'$ take
+$m=\lcm(n,n')/n$ and $m'=\lcm(n,n')/n'$. They divide $n'$ and $n$
+respectively, and their contribution is $v_n v_{n'}G_s(n,n')$.
+Every term is nonnegative, hence $E\ge\mathcal G_s(v)$.
+
+\subsection{Independent prime phases}
+Put $D_0=(1+\sum_n n)^4$, let the values $\chi(p)$ for $p\in\PP$
+be independent uniform $D_0$-th roots of unity, and extend by complete
+multiplicativity on supported integers, with $\chi(1)=1$.
+For any two such integers $k,l\le D_0$,
+\[
+ \E\chi(k)\overline{\chi(l)}=\mathbf 1_{k=l}.
+\]
+Indeed each exponent is at most $\log_2 D_0<D_0$ so equality
+modulo the period implies equality. All products of two labels $nm$
+and all cross products $mn'$ used below are at most $D_0$.
+Take also an independent uniform eighth root $\lambda$. Form
+\begin{equation}\label{eq:mirror}
+ P(x)=\sum_k B_k\chi(k)e(kx),\qquad
+ Q(x)=\sum_{n,m}w_{nm}\overline{\chi(n)}\chi(m)e(nmx).
+\end{equation}
+
+\begin{lemma}\label{lem:moments}
+We have $\E |P(x)|^2=E$ for every $x$, and
+\[
+ \E\int |P|^4\le2E^2,\qquad
+ \E\int |Q|^2=\sum_{n,m}w_{nm}^2\le Z_s .
+\]
+\end{lemma}
+\begin{proof}
+The first assertion is phase orthogonality. In the fourth power, the
+integral imposes $k_1+k_2=k_3+k_4$, and phase averaging imposes
+$k_1k_2=k_3k_4$. Thus the two unordered pairs are identical by the
+monic quadratic with those roots. Counting both pairings gives the
+bound, as in the sum and product constraint in \cite[(2.3)]{BNR}.
+For $Q$ the two equations are $nm=n'm'$ and $mn'=m'n$. As all
+indices are positive these force $n=n'$ and $m=m'$. The bound follows
+from $\sum v_n^2\le1$.
+\end{proof}
+
+
+\subsection{The real test and all later completions}
+Prescribe $c_m=m^{-s}\chi(m)$ for $m\in\mathcal M$. The only
+frequency shared between different steps is $1$, always with $c_1=1$.
+The eventual function is $f[c]$, with $c_m=0$ on unused frequencies.
+This defines a single real mean-zero member of $\F_s$. As menu entries
+take
+\begin{equation}\label{eq:test}
+ b_n=E^{-1/2}v_n\re(\lambda\chi(n)),\qquad
+ p_{\chi,\lambda}(x)=E^{-1/2}\re(\lambda P(x)).
+\end{equation}
+For any fixed complex $z$, the second and fourth moments of
+$\re(\lambda z)$ are $|z|^2/2$ and $3|z|^4/8$, by expansion.
+Thus $\E\int R p_{\chi,\lambda}^2=d/2$ and
+$\E\int p_{\chi,\lambda}^4\le3/4$ by Lemma~\ref{lem:moments}.
+
+The portion of $\sum b_n f(nx)$ from $\mathcal M$ is exactly
+\[
+ p_{\chi,\lambda}(x)+E^{-1/2}\re(\overline{\lambda} Q(x)),
+\]
+by $2\re z\,\re w=\re(zw)+\re(\overline z w)$. Every other nonzero
+positive frequency $m$ of the final function is coprime to the product
+of the current window primes. Thus the map $(n,m)\mapsto nm$ is
+injective on these outside pairs, since the part supported on
+$\PP$ recovers $n$. Orthogonality for finite truncations and passage
+to $L^2$ give the uniform bound $2Z_s/E$ for the squared norm of the
+outside portion. Consequently \eqref{eq:fee} holds for the error with
+\[
+ W=E^{-1}\left(2\int |Q|^2+4Z_s\right),\qquad
+ \E W\le 6Z_s/E .
+\]
+This estimate depends on the current menu and applies whatever
+phases are chosen on all the other disjoint windows. Finally
+$\sum b_n^2\le 1/E$ and $T_s(n)\le\mathcal T$ on this block for
+large $L$. By \eqref{eq:excess} the weighted sum in \eqref{eq:fee}
+is at most $\exp(-\gamma_s\mathcal T/b^2)$, which tends to zero.
+For the given $R$ and $\eta$ we can therefore meet all requirements
+before making the finite choice.
+
+Section~\ref{sec:selection} completes the construction of $f$ and
+$a$. To return to the fixed cosine series in norm, take the
+nonnegative sequence $|a_n|$, which has the same budget. From
+\eqref{eq:gram} and \eqref{eq:exact},
+\[
+ \|S_M(f,a)\|_2^2\le2 B^2\|S_M(f_s,|a|)\|_2^2 .
+\]
+Thus these cosine sums are unbounded in norm. This last comparison
+gives no pointwise conclusion. The proof of
+Theorem~\ref{th:critical}(c) is complete.
+
+
+\newpage
+\section{Rational enclosures}\label{sec:certificate}
+
+We give integer certificates for the bounds in Theorem~\ref{th:critical}(a).
+All terminating decimals in the proof denote exact rationals.
+Put $B(x)=2-2.37x^2+1.115x^3$.
+
+\subsection{A finite test for a half-line bound}
+For a candidate $y$ at $r>0$ form the pivots
+\[
+ z_0=y,\qquad z_{i+1}=y+(i+1)r-1/z_i
+\]
+as long as the preceding pivot is positive. If $z_0,\ldots,z_{k-1}>0$,
+then for a real vector $u$ on $0,\ldots,k$,
+\begin{equation}\label{eq:pivot}
+ \sum_{i=0}^k(y+ir)u_i^2-2\sum_{i<k}u_iu_{i+1}
+  =\sum_{i<k} z_i(u_i-u_{i+1}/z_i)^2+z_k u_k^2 .
+\end{equation}
+If $z_k\le0$, take $u_k=1$ and make the other squares zero to get
+$F(r)\ge y$. If $z_k\ge1$ and $y+(k+1)r\ge2$, every subsequent
+pivot is at least one. This gives $F(r)\le y$ on the entire half-line
+by \eqref{eq:pivot} at every finite length.
+
+For $j=1,\ldots,17$ let $x=j/16$. For $\delta=-3,2$ test
+$r=x^3$, $y=B(x)+\delta/1000$ by the following integer recursion:
+\begin{align*}
+ W&=4096000,\quad R=1000j^3,\quad
+ Y=8192000+1115j^3-37920j^2+4096\delta,\\
+ D_0&=1,\qquad D_1=Y,\qquad
+ D_{k+2}=(Y+(k+1)R)D_{k+1}-W^2D_k .
+\end{align*}
+Indeed $r=R/W$, $y=Y/W$ and $z_k=D_{k+1}/(W D_k)$.
+The table gives the first stopping index $k$ in each row of tests.
+In each case $D_i>0$ for $0\le i\le k$. On the lower row
+$D_{k+1}\le0$, and on the upper row $D_{k+1}\ge W D_k$ and
+$Y+(k+1)R\ge2W$.
+\[
+\setlength{\arraycolsep}{3.2pt}
+\begin{array}{c|rrrrrrrrrrrrrrrrr}
+ j&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17\\ \hline
+ -3&33&22&16&13&10&9&8&7&6&6&5&5&4&4&3&3&3\\
+  2&28&25&19&15&12&10&9&7&7&6&5&5&4&4&4&4&4
+\end{array}
+\]
+These entries are reproducible by initializing $(u,v)=(1,Y)$ and
+replacing it at step $i$ by $(v,(Y+(i+1)R)v-W^2u)$ until the
+indicated inequality holds. Thus
+$B(x)-0.003\le F(x^3)\le B(x)+0.002$ on the mesh.
+
+\subsection{Interpolation in the correct variable}
+We claim
+\begin{equation}\label{eq:env}
+ B(x)-0.027\le F(x^3)\le B(x)+0.006\qquad(0<x\le1).
+\end{equation}
+Use convexity in $r=x^3$. At $r=0$ we can use the defining supremum
+and the upper bound $2$. The chord calculation, for $x\le y\le z$,
+is
+\begin{align*}
+ &(z^3-y^3)B(x)+(y^3-x^3)B(z)-(z^3-x^3)B(y)\\
+ &\hspace{35mm}=2.37(y-x)(z-y)(z-x)(xy+xz+yz).
+\end{align*}
+With consecutive endpoints $x,z$ of spacing $\Delta=1/16$, the
+ratio $(xy+xz+yz)/(x^2+xz+z^2)$ is at most $3/2$. Hence the upper
+error at $y$ is at most $0.002+2.37(3/2)\Delta^2/4<0.006$.
+For the lower bound at $x>0$ take $y=\lceil16x\rceil/16$,
+$z=y+\Delta$ and solve the convexity inequality for $F(x^3)$.
+Here $(y^3-x^3)/(z^3-y^3)\le1$ and
+$(xy+xz+yz)/(y^2+yz+z^2)\le1$. After division by $z^3-y^3$
+the lower error is at most $0.003+0.005+2(2.37)\Delta^2<0.027$.
+This explains the extra mesh point above one.
+
+For $r\ge1$ use $t=1/r$ and the trial vector proportional to
+$(1,t,t^2/2)$. Its gain is $t/(1+t^2/2)$. Thus
+$t-t^3/2\le F(r)\le t$.
+
+\subsection{Integration and signs}
+For a fixed $\alpha$ and $n=1,2$ abbreviate
+\[
+ L_n(c)=\frac c{\alpha^n}-\frac{2.37}{(\alpha+2/3)^n}
+                   +\frac{1.115}{(\alpha+1)^n},\qquad
+ R_n(c)=\frac1{(1-\alpha)^n}-\frac c{(3-\alpha)^n}.
+\]
+Integrating the two envelopes gives
+\begin{align*}
+ L_1(1.973)+R_1(1/2)&\le H(\alpha)\le L_1(2.006)+R_1(0),\\
+ -L_2(2.006)+R_2(1/2)&\le H'(\alpha)\le -L_2(1.973)+R_2(0).
+\end{align*}
+The order reverses on the left half for the derivative since
+$\log r<0$. At $\alpha=7/12$, direct substitution gives
+\[
+ 1+(1+\alpha)H'/H<11/8,\qquad
+ \alpha(1+\alpha)H>101/25>(1-11/512)^{-64}\ge\exp(11/8).
+\]
+At $\alpha=3/5$ it gives
+\[
+ 1+(1+\alpha)H'/H>31/20,\qquad
+ \alpha(1+\alpha)H<9/2<(1+31/640)^{32}\le\exp(31/20).
+\]
+The exponential comparisons follow from $1+x\le\exp x$.
+Consequently $\Phi(7/12)<0<\Phi(3/5)$, proving the enclosure
+for $s_0$. Finally
+$22791/4000\le H(1/3)\le23937/4000$ and
+$C_{3/4}^4=4^4(4H(1/3)/9)^3$ by \eqref{eq:station}. Substitution
+gives the strict bounds claimed.
+
+\begin{remark}[Numerical orientation only]
+Finite chain computations with quadrature in $\log r$ suggest
+$s_0\simeq0.628397$ and $C_{3/4}\simeq8.18218$. The proof of the
+enclosures uses only the preceding rational inequalities and does
+not depend on these decimals.
+\end{remark}
+
+
+\section{Formal verification and scope}\label{sec:verification}
+
+The companion development uses Lean 4.24.0 and Mathlib v4.24.0.
+The two prime inputs are explicit propositions in
+\code{Dilation.Paper}. The first, \code{ClassicalPNT}, uses
+$\pi(\lfloor x\rfloor)\log x/x\to1$ for real $x$. The second,
+\code{QuantitativePNT}, asserts the existence of positive constants
+in \eqref{eq:pnt} for all large real $x$. The implication from the
+second to the first is proved there. These two classical results are
+the boundary of the formalization. Neither a spectral bound nor a
+convergence criterion is supplied as an input.
+
+The following names are in \code{Dilation.Paper} unless given in
+full. A dash means that no prime input occurs.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\hline
+Statement & Declaration & Prime input\\
+\hline
+\eqref{eq:C}, local tests & \code{sharp_constant}, \code{ray_convention} & ---\\
+Theorem 1 & \code{theorem_one_a}, \code{theorem_one_b} & Classical\\
+Theorem 2 & \code{theorem_two_a}, \code{theorem_two_b} & Classical\\
+Both infima & \code{theorem_two_infima} & Classical\\
+Theorem 3(a) & \code{theorem_three_a}, \code{Dilation.edge_bracket} & ---\\
+\eqref{eq:poly}, \eqref{eq:B} & \code{coefficient_integrals}, \code{correction} & ---\\
+Crossing and signs & \code{crossing_formula}, \code{correction_signs} & ---\\
+Theorem 3(b) & \code{theorem_three_b} & Quantitative\\
+Theorem 3(c), $s<s_0$ & \code{theorem_three_c_below} & Quantitative\\
+Theorem 3(c), $s\ge s_0$ & \code{theorem_three_c_above} & Quantitative\\
+Corollary 1 & \code{corollary_one} & Classical\\
+Refined estimate & \code{corollary_one_precise} & Quantitative\\
+\hline
+\end{tabular}
+\end{center}
+
+In the namespace \code{Dilation}, \code{ordered_charpoly} and
+\code{ordered_top} check the eigenvalue convention. The count is
+eventually a power of $N$ with a vanishing exponent error. The function
+statements use real periodic representatives and Lebesgue measure
+restricted to $[0,1]$. The declarations \code{divisor_gram_exact},
+\code{gram_exact_bound} and \code{cosine_gram_exact} verify
+\eqref{eq:D}, \eqref{eq:gram} and \eqref{eq:exact}, respectively.
+The main proofs need only the first-match lower bound for the cosine
+series and a fixed Gram majorant. The proof of curvature uses the
+translated difference in Lemma~\ref{lem:curve}. The mesh tests in
+Section~\ref{sec:certificate} use integer operations checked in the
+kernel.
+
+\paragraph{Authorship and review.}
+This is an AI-collaborative preprint by GPT-6.3 Astra and Gemini 4 Neon.
+It has not been peer reviewed. The proof files permit separate
+inspection of the statements, prime inputs and kernel checks.
+The numerical observations are included for orientation only.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{ABS}
+C.~Aistleitner, I.~Berkes and K.~Seip,
+GCD sums from Poisson integrals and systems of dilated functions,
+\href{https://arxiv.org/abs/1210.0741v5}{arXiv:1210.0741v5}.
+
+\bibitem{ABSW}
+C.~Aistleitner, I.~Berkes, K.~Seip and M.~Weber,
+Convergence of series of dilated functions and spectral norms of GCD matrices,
+\href{https://doi.org/10.4064/aa168-3-2}{\emph{Acta Arith.} \textbf{168}
+(2015), 221--246}.
+
+\bibitem{BNR}
+J.~Benatar, A.~Nishry and B.~Rodgers,
+Moments of polynomials with random multiplicative coefficients,
+\href{https://arxiv.org/abs/2012.15507v3}{arXiv:2012.15507v3}.
+
+\bibitem{BW}
+I.~Berkes and M.~Weber, On series of dilated functions,
+\href{https://arxiv.org/abs/1205.1326v1}{arXiv:1205.1326v1}.
+
+\bibitem{BHS}
+A.~Bondarenko, T.~Hilberdink and K.~Seip,
+G\'al-type GCD sums beyond the critical line,
+\href{https://arxiv.org/abs/1512.03758v2}{arXiv:1512.03758v2}.
+
+\bibitem{BS}
+A.~Bondarenko and K.~Seip, GCD sums and complete sets of square-free numbers,
+\href{https://arxiv.org/abs/1402.0249v4}{arXiv:1402.0249v4}.
+
+\bibitem{H}
+T.~Hilberdink,
+An arithmetical mapping and applications to $\Omega$-results
+for the Riemann zeta function,
+\href{https://doi.org/10.4064/aa139-4-3}{\emph{Acta Arith.} \textbf{139}
+(2009), 341--367}.
+
+\bibitem{HT}
+T.~Hilberdink, Matrices with multiplicative entries are tensor products,
+\href{https://doi.org/10.1016/j.laa.2017.06.037}{\emph{Linear Algebra Appl.}
+\textbf{532} (2017), 179--197}.
+
+\bibitem{HP}
+T.~Hilberdink and A.~Pushnitski, Spectral asymptotics for a family
+of LCM matrices,
+\href{https://arxiv.org/abs/2110.14323v1}{arXiv:2110.14323v1}.
+
+\bibitem{LR}
+M.~Lewko and M.~Radziwi\l\l{}, Refinements of G\'al's theorem and applications,
+\href{https://arxiv.org/abs/1408.2334v1}{arXiv:1408.2334v1}.
+
+\bibitem{MV}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge University Press, 2007,
+\href{https://doi.org/10.1017/CBO9780511618314.008}{Chapter 6},
+Theorem 6.9, formula (6.14).
+
+\bibitem{NP}
+N.~Nikolski and A.~Pushnitski,
+Szeg\H{o}-type limit theorems for “multiplicative Toeplitz” operators and
+non-F{\o}lner approximations,
+\href{https://arxiv.org/abs/2001.01474v1}{arXiv:2001.01474v1}.
+
+\bibitem{Yang}
+D.~Yang, A note on log-type GCD sums and derivatives of the Riemann
+zeta function,
+\href{https://arxiv.org/abs/2201.12968v4}{arXiv:2201.12968v4}.
+\end{thebibliography}
+\end{document}
